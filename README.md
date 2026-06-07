@@ -45,7 +45,7 @@ Ollama（gemma3:1b / 4b）     ← 完全ローカル LLM で回答生成
 ```python
 # chatbot.py の先頭付近
 
-OLLAMA_MODEL = "gemma3:1b"   # ← ここを変更するだけ
+OLLAMA_MODEL = "gemma3:4b"   # ← ここを変更するだけ
 ```
 
 | モデル | RAM 目安 | 推奨環境 | 回答品質 | 速度 |
@@ -74,23 +74,10 @@ OLLAMA_MODEL = "gemma3:1b"   # ← ここを変更するだけ
 
 ### 1. Ollama のインストール
 
-**Raspberry Pi（Linux）:**
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 
 # バックグラウンドで起動
-ollama serve &
-```
-
-**Mac:**
-```bash
-# Homebrew でインストール
-brew install ollama
-
-# または公式サイトからGUIアプリをインストール
-# https://ollama.com/download
-
-# 起動（GUIアプリを使う場合は不要）
 ollama serve &
 ```
 
@@ -123,7 +110,7 @@ source "$HOME/.cargo/env"
 ### 4. Python 環境のセットアップ
 
 ```bash
-cd ~/turbovec-chatbot   # プロジェクトディレクトリへ
+cd ~/turbovec-rag-chatbot   # プロジェクトディレクトリへ
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -140,6 +127,7 @@ pip install -r requirements.txt
 ```
 
 > **所要時間の目安（Raspberry Pi 4）**
+>
 > - torch: 約 5〜10 分
 > - turbovec（Rust ビルド）: 約 3〜8 分
 
@@ -172,20 +160,21 @@ python chatbot.py
 
 ```python
 # chatbot.py の 14 行目あたり
-OLLAMA_MODEL = "gemma3:4b"   # 1b → 4b に変更
+OLLAMA_MODEL = "gemma3:1b"   # 4b → 1b に変更
 ```
 
 **方法 2: 環境変数で上書き（コード変更なし）**
 
 ```bash
 # 起動前に環境変数をセット
-OLLAMA_MODEL=gemma3:4b python chatbot.py
+OLLAMA_MODEL=gemma3:1b python chatbot.py
 ```
 
 ※ 方法 2 を使うには chatbot.py の該当行を以下に変更してください：
+
 ```python
 import os
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:1b")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:4b")
 ```
 
 ---
@@ -301,7 +290,7 @@ sudo dphys-swapfile setup && sudo dphys-swapfile swapon
 
 | 項目 | Ollama 版（本版） | Claude API 版 |
 |------|-----------------|--------------|
-| コスト | **完全無料** | 約 130 円/月 |
+| コスト | **完全無料** | 有料 |
 | インターネット | **不要** | 必要 |
 | データの外部送信 | **なし** | あり |
 | 回答品質 | △〜○（モデル依存） | ◎ |
@@ -315,6 +304,7 @@ sudo dphys-swapfile setup && sudo dphys-swapfile swapon
 ## ライセンス
 
 本プロジェクトのコードは MIT ライセンスです。
+
 - turbovec: MIT License
 - ollama-python: MIT License
 - sentence-transformers: Apache 2.0
