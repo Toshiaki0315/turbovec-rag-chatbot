@@ -1,0 +1,13 @@
+# Python local environment
+.venv/
+__pycache__/
+*.pyc
+
+# IDE / OS specific files
+.DS_Store
+.idea/
+.vscode/
+
+# Auto-generated files (not for version control)
+docs.json
+index.tv

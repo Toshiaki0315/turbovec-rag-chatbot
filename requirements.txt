@@ -1,0 +1,24 @@
+# TurboVec RAG Chatbot — Ollama 対応版 依存ライブラリ
+#
+# インストール方法:
+#   Raspberry Pi（CPU版PyTorchを確実に使う）:
+#     pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+#
+#   Mac（通常インストール）:
+#     pip install -r requirements.txt
+
+# ベクトルインデックス（Rust製, ARM NEON 最適化済み）
+turbovec>=0.2.0
+
+# Ollama Python クライアント（ローカル LLM との通信）
+ollama>=0.3.0
+
+# 軽量埋め込みモデル（ラズパイ向け）
+sentence-transformers>=3.0.0
+
+# 数値計算
+numpy>=1.26.0
+
+# sentence-transformers の依存（通常は自動解決されるが明示）
+torch>=2.2.0
+transformers>=4.40.0
